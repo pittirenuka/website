@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmileCare Dental Hospital</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    line-height:1.6;
+}
+
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#0a3d62;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+nav ul li a:hover{
+    color:#60a3bc;
+}
+
+
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a5");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero p{
+    margin:20px 0;
+}
+
+.hero button{
+    padding:12px 25px;
+    border:none;
+    background:white;
+    color:#0a3d62;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+
+.about{
+    padding:60px 20px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+}
+
+.about img{
+    width:350px;
+    border-radius:10px;
+    margin:20px;
+}
+
+.about-text{
+    max-width:500px;
+    margin:20px;
+}
+
+
+.services{
+    padding:60px 20px;
+    background:#f4f4f4;
+    text-align:center;
+}
+
+.service-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:280px;
+    margin:15px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+
+.contact{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.contact form{
+    max-width:400px;
+    margin:auto;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+.contact button{
+    padding:10px 20px;
+    border:none;
+    background:#0a3d62;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .service-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+<body>
+
+
+<nav>
+    <h2>SmileCare Dental</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Appointment</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Your Smile, Our Priority</h1>
+        <p>Advanced Dental Care with Modern Technology</p>
+        <button onclick="scrollToContact()">Book Appointment</button>
+    </div>
+</section>
+
+
+<section class="about">
+    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95" alt="Dental Clinic">
+    <div class="about-text">
+        <h2>About Our Clinic</h2>
+        <p>We provide high-quality dental care using modern equipment and experienced professionals. Your comfort and smile are our priority.</p>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2>Our Dental Services</h2>
+    <div class="service-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588774069410-84ae30757c8e" alt="Teeth Cleaning">
+            <h3>Teeth Cleaning</h3>
+            <p>Professional cleaning for healthy and bright teeth.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe" alt="Root Canal">
+            <h3>Root Canal</h3>
+            <p>Painless root canal treatments with advanced care.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" alt="Dental Implants">
+            <h3>Dental Implants</h3>
+            <p>Permanent solutions for missing teeth.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="contact" id="contact">
+    <h2>Book an Appointment</h2>
+    <form id="appointmentForm">
+        <input type="text" id="name" placeholder="Full Name">
+        <div class="error" id="nameError"></div>
+
+        <input type="email" id="email" placeholder="Email">
+        <div class="error" id="emailError"></div>
+
+        <input type="tel" id="phone" placeholder="Phone Number">
+        <div class="error" id="phoneError"></div>
+
+        <textarea id="message" rows="4" placeholder="Your Concern"></textarea>
+        <div class="error" id="messageError"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function scrollToContact(){
+        document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+    }
+
+    const form = document.getElementById("appointmentForm");
+
+    if(form){
+        form.addEventListener("submit", function(e){
+            e.preventDefault();
+            let isValid = true;
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            document.getElementById("nameError").innerText="";
+            document.getElementById("emailError").innerText="";
+            document.getElementById("phoneError").innerText="";
+            document.getElementById("messageError").innerText="";
+
+            if(name===""){
+                document.getElementById("nameError").innerText="Name required";
+                isValid=false;
+            }
+
+            let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if(email===""){
+                document.getElementById("emailError").innerText="Email required";
+                isValid=false;
+            }
+            else if(!email.match(emailPattern)){
+                document.getElementById("emailError").innerText="Invalid email";
+                isValid=false;
+            }
+
+            let phonePattern=/^[0-9]{10}$/;
+            if(phone===""){
+                document.getElementById("phoneError").innerText="Phone required";
+                isValid=false;
+            }
+            else if(!phone.match(phonePattern)){
+                document.getElementById("phoneError").innerText="Invalid phone";
+                isValid=false;
+            }
+
+            if(message===""){
+                document.getElementById("messageError").innerText="Enter concern";
+                isValid=false;
+            }
+
+            if(isValid){
+                alert("Appointment booked successfully!");
+                form.reset();
+            }
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>
